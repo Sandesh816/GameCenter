@@ -5,17 +5,14 @@ const REPO_URL = 'https://github.com/Sandesh816/GameCenter';
 export default function ContributePage() {
     return (
         <main>
-            <section className="hero container">
-                <div className="hero__badge">
-                    <span className="hero__badge-dot"></span>
-                    <span>Open to everyone — no gatekeeping</span>
-                </div>
+            <section className="hero hero--sub container">
+                <p className="hero__kicker">Player 2 has entered the game<span className="hero__cursor">_</span></p>
                 <h1 className="hero__title">
-                    Add Your Game to <span className="text-gradient">Playzo</span>
+                    SHIP YOUR <span className="hero__title-accent">GAME.</span>
                 </h1>
                 <p className="hero__subtitle">
                     Built something fun? Get it in front of players in minutes.
-                    Pick the path that fits you best.
+                    Pick the path that fits you best — no gatekeeping.
                 </p>
             </section>
 
@@ -40,9 +37,9 @@ export default function ContributePage() {
                             href={SUBMIT_GAME_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="contribute__cta"
+                            className="btn btn--primary"
                         >
-                            Submit Your Game →
+                            Submit your game ▶
                         </a>
                     </div>
 
@@ -67,15 +64,17 @@ export default function ContributePage() {
                             href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="contribute__cta contribute__cta--secondary"
+                            className="btn btn--outline"
                         >
-                            Read the Dev Guide →
+                            Read the dev guide ▶
                         </a>
                     </div>
                 </div>
 
                 <div className="contribute__guidelines">
-                    <h2 className="games-section__title">📋 What We Look For</h2>
+                    <h2 className="games-section__title">
+                        <span className="games-section__title-pixel">RULES</span> of the arcade
+                    </h2>
                     <ul className="contribute__guidelines-list">
                         <li><strong>Free to play</strong> — no paywalls, no required accounts to start playing</li>
                         <li><strong>Family-friendly</strong> — appropriate for all ages</li>

@@ -6,10 +6,13 @@ export default function Footer() {
     return (
         <footer className="footer">
             <div className="container footer__inner">
-                <Link to="/" className="footer__logo">
-                    <span>🎮</span>
-                    <span>Playzo</span>
-                </Link>
+                <div className="footer__brand">
+                    <Link to="/" className="footer__logo">
+                        <span className="header__logo-icon">▶</span>
+                        <span>PLAYZO</span>
+                    </Link>
+                    <p className="footer__tagline">By players, for players.</p>
+                </div>
 
                 <div className="footer__links">
                     <Link to="/" className="footer__link">Games</Link>
@@ -25,7 +28,7 @@ export default function Footer() {
                 </div>
 
                 <p className="footer__copyright">
-                    © {currentYear} Playzo. Open source and free forever.
+                    © {currentYear} Playzo · open source &amp; free forever · no coins required
                 </p>
             </div>
         </footer>
