@@ -1,16 +1,43 @@
-# React + Vite
+# 🎮 Playzo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An open-source hub for free-to-play browser games. Play games, or add your own — no gatekeeping, free forever.
 
-Currently, two official plugins are available:
+**Play now:** https://playzo2026.web.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Add Your Game
 
-## React Compiler
+There are two ways to get your game on Playzo:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Link it (no code required)** — if your game is playable at a public URL, [fill out the submission form](https://github.com/Sandesh816/GameCenter/issues/new?template=submit-game.yml) and we'll add it to the grid.
+2. **Build it in** — fork this repo, add a React component under `src/games/`, register it in `src/games/games.js`, and open a PR.
 
-## Expanding the ESLint configuration
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Example games
+
+Both games currently on Playzo are open source — use them as references:
+
+- [Hexhaven](https://github.com/Sandesh816/Hexhaven) — Catan-style multiplayer strategy game (React, TypeScript, Firebase)
+- [Secret Word Imposter](https://github.com/Sandesh816/Imposter-Game) — social deduction party game (Firebase)
+
+## Development
+
+```bash
+npm install
+npm run dev      # local dev server at http://localhost:5173
+npm run build    # production build
+npx eslint src   # lint
+```
+
+The site is React + Vite, deployed on Firebase Hosting (`firebase deploy`).
+
+## How It Works
+
+Games live in a simple registry ([src/games/games.js](src/games/games.js)). Each entry is either:
+
+- `external` — hosted anywhere, opens in a new tab. Games keep their own backend and infrastructure; Playzo just links to them.
+- `internal` — a React component bundled into this site, lazy-loaded on its own route.
+
+## License
+
+[MIT](LICENSE) — free and open source, forever.
