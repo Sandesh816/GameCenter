@@ -29,6 +29,8 @@ npm run build    # production build
 npx eslint src   # lint
 ```
 
+Firebase analytics is optional for local development. To enable it, copy `.env.example` to `.env.local` and fill in the Firebase web app config from the Firebase console.
+
 The site is React + Vite, deployed on Firebase Hosting (`firebase deploy`).
 
 ## How It Works

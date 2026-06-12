@@ -24,6 +24,12 @@ body:
       placeholder: https://your-game.web.app
     validations:
       required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Source repository URL (optional)
+      description: If your game is open source, share the repo so players and contributors can learn from it.
+      placeholder: https://github.com/you/your-game
   - type: textarea
     id: description
     attributes:

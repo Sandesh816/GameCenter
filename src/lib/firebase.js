@@ -1,26 +1,32 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
-// Firebase configuration for Playzo
 const firebaseConfig = {
-  apiKey: "AIzaSyDqjhn1skq-Y-ifQMIEd5sB1C2MhBFAwqw",
-  authDomain: "playzo2026.firebaseapp.com",
-  projectId: "playzo2026",
-  storageBucket: "playzo2026.firebasestorage.app",
-  messagingSenderId: "1007649846105",
-  appId: "1:1007649846105:web:1d4ac8d1928031efde9248",
-  measurementId: "G-S2BL5SL1N4"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const requiredConfigKeys = ["apiKey", "authDomain", "projectId", "appId"];
+const hasRequiredConfig = requiredConfigKeys.every((key) => Boolean(firebaseConfig[key]));
 
-// Initialize Analytics (only in browser environments that support it)
+let app = null;
 let analytics = null;
-isSupported().then(supported => {
-  if (supported) {
-    analytics = getAnalytics(app);
-  }
-});
+
+if (hasRequiredConfig) {
+  app = initializeApp(firebaseConfig);
+
+  isSupported().then((supported) => {
+    if (supported) {
+      analytics = getAnalytics(app);
+    }
+  });
+} else if (import.meta.env.DEV) {
+  console.warn("Firebase is not initialized. Copy .env.example to .env.local and fill in the Firebase web app config.");
+}
 
 export { app, analytics };

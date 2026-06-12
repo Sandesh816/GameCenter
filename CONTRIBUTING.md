@@ -14,6 +14,8 @@ If your game is already hosted somewhere public (Firebase, Vercel, itch.io, your
 
 Your game keeps its own hosting, backend, and infrastructure — Playzo just links to it. This is how all current games on the site work.
 
+If your game is open source, include the source repository URL in the form so the game card can link to it.
+
 ## Option 2: Build It Into Playzo (for developers)
 
 If you want your game bundled directly into the site as a React component:
@@ -75,6 +77,8 @@ npm run dev
 ```
 
 Visit `http://localhost:5173` and verify your game appears in the grid, opens correctly, and works as expected.
+
+Firebase analytics is optional for local development. If you need it, copy `.env.example` to `.env.local` and fill in the Firebase web app config from the Firebase console.
 
 ### 4. Submit a Pull Request
 
