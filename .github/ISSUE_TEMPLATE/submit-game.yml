@@ -1,0 +1,71 @@
+name: 🎮 Submit a Game
+description: Apply to add your game to Playzo — no code required!
+title: "[Game] "
+labels: ["game-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting your game to Playzo! Fill out the form below and
+        we'll review it — usually within a few days. If it's approved, your game
+        goes live on the site.
+  - type: input
+    id: game-name
+    attributes:
+      label: Game name
+      placeholder: e.g. Hexhaven
+    validations:
+      required: true
+  - type: input
+    id: game-url
+    attributes:
+      label: Game URL
+      description: A public URL where the game is playable right now.
+      placeholder: https://your-game.web.app
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences, shown on the game card (under 100 characters is ideal).
+      placeholder: A party game with imposters who don't know the secret word!
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Party
+        - Puzzle
+        - Strategy
+        - Arcade
+        - Card
+        - Word
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: Player count
+      placeholder: e.g. 2-4 players
+    validations:
+      required: true
+  - type: input
+    id: thumbnail
+    attributes:
+      label: Thumbnail image URL (optional)
+      description: 600x340 recommended. If you skip this, we'll show a nice placeholder.
+  - type: checkboxes
+    id: guidelines
+    attributes:
+      label: Guidelines
+      options:
+        - label: My game is free to play (no paywall or required account to start)
+          required: true
+        - label: My game is family-friendly
+          required: true
+        - label: My game works in the browser on desktop and mobile
+          required: true
